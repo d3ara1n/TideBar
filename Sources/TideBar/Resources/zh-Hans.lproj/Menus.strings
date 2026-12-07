@@ -11,5 +11,7 @@
 "appMenu.hide" = "隐藏窗口";
 "appMenu.show" = "显示窗口";
 "appMenu.open" = "打开";
+"appMenu.closeWindow" = "关闭窗口";
+"appMenu.numberedWindow" = "%1$@（%2$ld）";
 "appMenu.quit" = "退出";
 "widgetMenu.remove" = "移除小工具…";

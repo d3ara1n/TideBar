@@ -38,15 +38,7 @@ struct AppEntry: Identifiable {
     /// nil = 窗口知识未知；[] = 已确认零收录窗口。
     var windows: [WindowSnapshot]? { windowKnowledge.elements }
     var windowRevision: WindowKnowledge<WindowContentRevision> {
-        windowKnowledge.map {
-            WindowContentRevision(ownerProcessIdentifier: $0.ownerPID,
-                                  elementIdentifier: $0.elementIdentifier,
-                                  title: $0.title,
-                                  document: $0.document,
-                                  isMinimized: $0.isMinimized,
-                                  isActive: $0.isActive,
-                                  screenID: $0.screenID)
-        }
+        windowKnowledge.map(\.contentRevision)
     }
     var contentRevision: AppContentRevision {
         AppContentRevision(identity: identity,

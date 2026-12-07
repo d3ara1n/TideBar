@@ -111,7 +111,7 @@
 "windows.section.requirements" = "Requirements";
 "windows.accessibilityLabel" = "Accessibility access";
 "windows.footer.granted" = "Window management is ready to run. If you just approved access, restart TideBar to start watching apps that are already open.";
-"windows.footer.notGranted" = "Accessibility access is used to list windows, identify minimized and fullscreen states, and bring windows back to the front.";
+"windows.footer.notGranted" = "Accessibility access is used to list windows, identify minimized and fullscreen states, and bring forward or close the window you choose.";
 "windows.section.privacy" = "Privacy";
 "windows.privacy.note" = "TideBar never requests screen recording.";
 
