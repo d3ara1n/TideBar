@@ -339,7 +339,6 @@ final class ItemRowView: NSView {
 
     /// 涌潮波：自中心向两侧发散上涌，波窗封顶（Motion.waveStep）
     func waveIn() {
-        alphaValue = 1
         let step = Motion.waveStep(count: buttons.count)
         let center = Double(buttons.count - 1) / 2
         for (index, button) in buttons.enumerated() {
