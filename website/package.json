@@ -15,7 +15,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.2",
-    "@lucide/astro": "^1.61.0"
+    "@astrojs/sitemap": "^3.7.7",
+    "@lucide/astro": "^1.61.0",
+    "astro": "^7.4.2"
   }
 }
