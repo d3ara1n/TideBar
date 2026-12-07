@@ -40,7 +40,7 @@ TideBar does not try to recreate every Dock feature. It focuses on two things: z
 
 - Pin apps, files, and folders alongside running apps. Unpinning never deletes the file or quits the app.
 - Drag within the bar to reorder, drag out to unpin, or drag in from Finder to pin. Dropping files **onto an app icon** opens them with that app; onto **a folder icon** moves them in (same volume only, never overwrites).
-- Right-click an app to pin or unpin it, reveal it in Finder, show or hide its windows, or quit it.
+- Right-click an app to pin or unpin it, reveal it in Finder, show or hide its windows, close a specific window, or quit the app.
 - **App Collections** group launch shortcuts for quick starting; they don't mirror the running state of their apps.
 
 ### Notifications, quietly
@@ -80,7 +80,7 @@ TideBar shows its taskbar only while Dock takeover is enabled:
 | Move the pointer near the bottom line | Expand the bar; moving away collapses it |
 | Click an app | Launch it or switch to its recent window; restore a minimized window if none are unminimized |
 | Hold or Option-click an app | Open its Surge window list; click a title to focus or restore that window |
-| Right-click an app | Pin or unpin it, show it in Finder, show or hide its windows, or quit it |
+| Right-click an app | Pin or unpin it, show it in Finder, show or hide its windows, close a specific window, or quit the app |
 | Drag an app, file, or folder from Finder into a gap in the bar | Pin it |
 | Drag a pinned item within the bar or out of it | Reorder it or unpin it; unpinning does not delete the resource or quit the app |
 | Click a pinned file or folder | Open it with macOS |

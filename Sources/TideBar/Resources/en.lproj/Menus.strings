@@ -11,5 +11,7 @@
 "appMenu.hide" = "Hide";
 "appMenu.show" = "Show";
 "appMenu.open" = "Open";
+"appMenu.closeWindow" = "Close Window";
+"appMenu.numberedWindow" = "%1$@ (%2$ld)";
 "appMenu.quit" = "Quit";
 "widgetMenu.remove" = "Remove Widget…";

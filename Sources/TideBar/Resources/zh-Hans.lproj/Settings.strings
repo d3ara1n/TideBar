@@ -111,7 +111,7 @@
 "windows.section.requirements" = "运行条件";
 "windows.accessibilityLabel" = "辅助功能权限";
 "windows.footer.granted" = "窗口管理已具备运行条件。若刚刚完成授权，请重新启动汐以开始观察已有应用。";
-"windows.footer.notGranted" = "辅助功能权限用于读取窗口列表、识别最小化与全屏状态，并将窗口带回前台。";
+"windows.footer.notGranted" = "辅助功能权限用于读取窗口列表、识别最小化与全屏状态，并按你的选择将窗口带回前台或关闭。";
 "windows.section.privacy" = "隐私";
 "windows.privacy.note" = "汐不会请求屏幕录制权限。";
 

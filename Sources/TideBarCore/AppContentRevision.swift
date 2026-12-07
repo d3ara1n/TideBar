@@ -7,6 +7,7 @@ public struct WindowContentRevision: Equatable, Sendable {
     public let title: String?
     public let document: String?
     public let isMinimized: Bool
+    public let canClose: Bool
     /// 该窗口为当前聚焦窗口（点点强调色）；进入修订使焦点切换驱动 UI 刷新
     public let isActive: Bool
     public let screenID: CGDirectDisplayID?
@@ -16,6 +17,7 @@ public struct WindowContentRevision: Equatable, Sendable {
                 title: String?,
                 document: String?,
                 isMinimized: Bool,
+                canClose: Bool = false,
                 isActive: Bool,
                 screenID: CGDirectDisplayID?) {
         self.ownerProcessIdentifier = ownerProcessIdentifier
@@ -23,6 +25,7 @@ public struct WindowContentRevision: Equatable, Sendable {
         self.title = title
         self.document = document
         self.isMinimized = isMinimized
+        self.canClose = canClose
         self.isActive = isActive
         self.screenID = screenID
     }

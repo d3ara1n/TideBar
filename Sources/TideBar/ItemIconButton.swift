@@ -611,6 +611,7 @@ final class ItemIconButton: NSView {
             menuActions.append(action)
             visibility.target = action
             menu.addItem(visibility)
+            addCloseWindowItem(to: menu, for: app)
         } else if entry.capabilities.contains(.open) {
             let open = NSMenuItem(title: L10nManager.shared.current.string("appMenu.open", table: .menus), action: #selector(MenuAction.run), keyEquivalent: "")
             let action = MenuAction(open.title) { [weak self] in
@@ -623,6 +624,7 @@ final class ItemIconButton: NSView {
         }
 
         if let app = entry.application, app.canTerminate, app.isRunning {
+            menu.addItem(.separator())
             let quit = NSMenuItem(title: L10nManager.shared.current.string("appMenu.quit", table: .menus), action: #selector(MenuAction.run), keyEquivalent: "q")
             quit.keyEquivalentModifierMask = .command
             let terminate = onTerminate
@@ -636,6 +638,47 @@ final class ItemIconButton: NSView {
             menu.addItem(quit)
         }
         return menu
+    }
+
+    private func addCloseWindowItem(to menu: NSMenu, for app: AppEntry) {
+        guard let windows = app.windows, !windows.isEmpty, AXIsProcessTrusted() else { return }
+        let l10n = L10nManager.shared.current
+        let targets = windows.compactMap { window -> (title: String, target: WindowCloseTarget)? in
+            guard let target = window.closeTarget else { return nil }
+            let title = window.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return (title.isEmpty ? l10n.string("window.fallbackTitle", table: .runtime) : title, target)
+        }
+        guard let first = targets.first else { return }
+        let closeTitle = l10n.string("appMenu.closeWindow", table: .menus)
+
+        func item(_ title: String, for target: WindowCloseTarget) -> NSMenuItem {
+            let action = MenuAction(title) { target.requestClose() }
+            menuActions.append(action)
+            let item = NSMenuItem(title: title, action: #selector(MenuAction.run), keyEquivalent: "")
+            item.target = action
+            return item
+        }
+
+        if targets.count == 1 {
+            menu.addItem(item(closeTitle, for: first.target))
+            return
+        }
+
+        let submenu = NSMenu(title: closeTitle)
+        let counts = targets.reduce(into: [String: Int]()) { $0[$1.title, default: 0] += 1 }
+        var ordinals: [String: Int] = [:]
+        for (title, target) in targets {
+            var label = title
+            if counts[title] != 1 {
+                ordinals[title, default: 0] += 1
+                label = l10n.string("appMenu.numberedWindow", table: .menus,
+                                    arguments: title, ordinals[title, default: 1])
+            }
+            submenu.addItem(item(label, for: target))
+        }
+        let parent = NSMenuItem(title: closeTitle, action: nil, keyEquivalent: "")
+        parent.submenu = submenu
+        menu.addItem(parent)
     }
 
     /// 小工具菜单：类型自定义项在前，末位恒为「移除小工具」（移除执行方负责确认）。

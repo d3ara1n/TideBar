@@ -11,12 +11,45 @@ struct WindowSnapshot {
     /// 文档路径或 URL 字符串（kAXDocument，稀疏，展示层负责回退）
     let document: String?
     let isMinimized: Bool
+    let closeTarget: WindowCloseTarget?
     let frame: CGRect?
     /// 窗口归属显示器（交集面积最大者）；最小化或 frame 不可读时保留旧值，
     /// nil = 未知（冷启动即最小化等），呈现层按本屏处理
     let screenID: CGDirectDisplayID?
     /// 该窗口为当前聚焦窗口（点点强调色）；采集基准见 WindowStore 的前台基准
     let isActive: Bool
+
+    var contentRevision: WindowContentRevision {
+        WindowContentRevision(ownerProcessIdentifier: ownerPID, elementIdentifier: elementIdentifier,
+                              title: title, document: document, isMinimized: isMinimized,
+                              canClose: closeTarget != nil, isActive: isActive, screenID: screenID)
+    }
+}
+
+/// AX 引用可跨线程使用。菜单捕获所选窗口，关闭时重新读取它的关闭按钮。
+struct WindowCloseTarget: @unchecked Sendable {
+    private let window: AXUIElement
+
+    init?(_ window: AXUIElement) {
+        guard Self.enabledButton(of: window) != nil else { return nil }
+        self.window = window
+    }
+
+    private static func enabledButton(of window: AXUIElement) -> AXUIElement? {
+        guard let button = AXReader.readElement(window, kAXCloseButtonAttribute as String) else { return nil }
+        AXReader.setWindowElementTimeout(button)
+        return AXReader.readBool(button, kAXEnabledAttribute as String) == true ? button : nil
+    }
+
+    func requestClose() {
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let button = Self.enabledButton(of: window) else { return }
+            let result = AXUIElementPerformAction(button, kAXPressAction as CFString)
+            if result != .success {
+                NSLog("TideBar window close request failed: AX error %d", result.rawValue)
+            }
+        }
+    }
 }
 
 // MARK: - AX 读取（元素级超时防挂起）
@@ -420,6 +453,7 @@ final class WindowStore {
                 title: AXReader.readString(element, kAXTitleAttribute as String),
                 document: AXReader.readString(element, kAXDocumentAttribute as String),
                 isMinimized: minimized,
+                closeTarget: WindowCloseTarget(element),
                 frame: frame,
                 screenID: WindowScreenAssignment.resolve(frame: frame,
                                                          isMinimized: minimized,
@@ -568,15 +602,7 @@ final class WindowStore {
 
     /// frame 变动不触发；窗口身份、标题、文档、最小化态、聚焦态与屏归属共同决定内容修订。
     private static func signature(_ snapshots: [WindowSnapshot]) -> [WindowContentRevision] {
-        snapshots.map {
-            WindowContentRevision(ownerProcessIdentifier: $0.ownerPID,
-                                  elementIdentifier: $0.elementIdentifier,
-                                  title: $0.title,
-                                  document: $0.document,
-                                  isMinimized: $0.isMinimized,
-                                  isActive: $0.isActive,
-                                  screenID: $0.screenID)
-        }
+        snapshots.map(\.contentRevision)
     }
 
     // MARK: AXObserver

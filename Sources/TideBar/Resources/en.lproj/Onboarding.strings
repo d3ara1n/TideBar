@@ -15,7 +15,7 @@
 
 // 第 2 步：窗口管理权限
 "permission.title" = "Window Management Access";
-"permission.message" = "Accessibility access is used to list windows, identify minimized and fullscreen states, and bring the window you pick back to the front.";
+"permission.message" = "Accessibility access is used to list windows, identify minimized and fullscreen states, and bring forward or close the window you choose.";
 "permission.grantedTitle" = "Access granted";
 "permission.grantedMessage" = "Window management is ready to run. If you just approved access, restart TideBar to manage your open apps.";
 "permission.deniedTitle" = "Not enabled";
@@ -69,7 +69,7 @@
 "finish.gesture.optionClickTitle" = "⌥-click";
 "finish.gesture.optionClickDetail" = "Open Surge instantly";
 "finish.gesture.rightClickTitle" = "Right-click";
-"finish.gesture.rightClickDetail" = "Pin, hide, and quit";
+"finish.gesture.rightClickDetail" = "Pin, hide, close a window, or quit";
 "finish.settingsNote" = "Appearance, fullscreen behavior, and shortcuts live in Settings; the TideBar icon in the menu bar opens Settings anytime.";
 "finish.launchAtLogin" = "Launch TideBar at Login";
 "finish.launchAtLoginDevNote" = "Available in the release TideBar.app.";
