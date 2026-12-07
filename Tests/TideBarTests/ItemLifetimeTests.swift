@@ -106,14 +106,18 @@ struct ItemLifetimeTests {
     @Test func departureEventuallyReleasesButton() async throws {
         let row = makeRow()
         weak var removed: ItemIconButton?
-        autoreleasepool {
+        try autoreleasepool {
             let item = entry()
             row.update(apps: [item], preparingExpansion: true)
             removed = row.button(forItem: item.id)
+            try #require(removed != nil)
             row.update(apps: [])
         }
-        let wait = max(Motion.dropDuration, Motion.reducedMotionFadeDuration) + 0.1
-        try await Task.sleep(for: .seconds(wait))
+        // 给主线程机会处理离场回调和临时引用，观察按钮实际释放的时刻。
+        let deadline = ContinuousClock.now + .seconds(2)
+        while removed != nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
         #expect(removed == nil)
         #expect(row.subviews.isEmpty)
     }
