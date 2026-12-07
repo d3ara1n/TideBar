@@ -125,8 +125,8 @@ final class TideBarView: NSView {
             onHoverClear?()
         }
     }
-    /// 展开代数：状态切换即递增，使未决的延迟隐藏失效（防误杀下一次展开的潮体）
-    private var expandGeneration = 0
+    /// 只有当前过渡的完成回调可以设置可见性。
+    private var transitionGeneration = 0
     /// 未确认通知的持久波纹环（细线涟漪发散，展开即止）
     private var rippleRings: [CALayer] = []
     private var applicationIntakeWork: DispatchWorkItem?
@@ -303,12 +303,8 @@ final class TideBarView: NSView {
         silhouette.borderColor = NSColor.white.withAlphaComponent(0.16).cgColor
         // 锚点钉在底边中心（汐线处）：潮体从汐线涌起、退回落回汐线，不从几何中心胀开
         silhouette.anchorPoint = CGPoint(x: 0.5, y: 0.0)
-        silhouette.opacity = 0
         layer?.addSublayer(silhouette)
-        if let glass {
-            glass.alphaValue = 0
-            addSubview(glass)
-        }
+        if let glass { addSubview(glass) }
         addSubview(iconRow)
         updateAppearance()
         tideline.anchorPoint = CGPoint(x: 0.5, y: 0.5)
@@ -316,6 +312,7 @@ final class TideBarView: NSView {
         tideline.shadowOffset = .zero
         tideline.shadowOpacity = 0.28
         layer?.addSublayer(tideline)
+        applyCollapsedAppearance()
         iconRow.onPreviewWidthChange = { [weak self] in self?.onPreviewWidthChange?() }
         // 呼吸只驱动 shadowOpacity，不与 transform/opacity 编舞冲突
         let breath = CABasicAnimation(keyPath: "shadowOpacity")
@@ -451,21 +448,21 @@ final class TideBarView: NSView {
             // 展开即确认：未读提醒的波纹停住（角标本身接管展示）
             stopTidelineRipple()
             guard !isExpandedState else { return }
-            // 代数只在真实状态切换时递增：无操作重入不得否决已排定的淡入淡出
-            expandGeneration += 1
+            transitionGeneration += 1
             isExpandedState = true
+            silhouette.isHidden = false
+            glass?.isHidden = false
+            iconRow.isHidden = false
             hoveredItemID = nil
             syncDragContext()
             iconRow.update(apps: apps, preparingExpansion: true)
             iconRow.setActive(true)
             if Motion.shouldReduceMotion {
-                silhouette.removeAllAnimations()
+                cancelBarTransitionAnimations()
                 silhouette.isHidden = glass != nil
                 silhouette.transform = CATransform3DIdentity
                 silhouette.opacity = glass == nil ? 1 : 0
-                glass?.layer?.removeAllAnimations()
-                glass?.alphaValue = 1
-                tideline.removeAllAnimations()
+                glass?.layer?.opacity = 1
                 tideline.opacity = 0
                 iconRow.waveIn()
                 return
@@ -496,56 +493,56 @@ final class TideBarView: NSView {
                 if let glassLayer = glass.layer {
                     Motion.basic(glassLayer, keyPath: "opacity", to: 1.0,
                                  duration: Motion.glassFadeDuration, delay: Motion.glassFadeDelay)
-                } else {
-                    glass.alphaValue = 1
                 }
                 Motion.basic(silhouette, keyPath: "backgroundColor", to: glassToneColor,
                              duration: Motion.waterTintDuration, delay: Motion.waterTintDelay)
                 Motion.basic(silhouette, keyPath: "opacity", from: peak, to: 0.0,
                              duration: Motion.silhouetteFadeDuration, delay: Motion.glassFadeDelay)
                 // 编舞落幕后彻底隐藏潮体：任何残留（色调/边界/动画尾巴）都不可能渲染
-                let generation = expandGeneration
+                let generation = transitionGeneration
                 DispatchQueue.main.asyncAfter(deadline: .now() + Motion.glassFadeDelay
                                                + Motion.silhouetteFadeDuration + 0.05) { [weak self] in
-                    guard let self, self.isExpandedState, generation == self.expandGeneration else { return }
+                    guard let self, self.isExpandedState, generation == self.transitionGeneration else { return }
                     self.silhouette.isHidden = true
                 }
             }
             // 4) 图标波自中心扫出
             iconRow.waveIn()
         } else {
-            guard isExpandedState else { return }
-            expandGeneration += 1
+            guard isExpandedState || immediate else { return }
+            transitionGeneration += 1
             isExpandedState = false
             hoveredItemID = nil
             iconRow.setActive(false)
             if immediate {
-                hardReset()
+                cancelBarTransitionAnimations()
+                applyCollapsedAppearance()
                 return
             }
+            // 退潮落定后显式隐藏展开内容。若中途重新展开或被立即收起接管，旧回调失效。
+            let generation = transitionGeneration
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            CATransaction.setCompletionBlock { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, self.transitionGeneration == generation else { return }
+                    self.applyCollapsedAppearance()
+                }
+            }
+            defer { CATransaction.commit() }
+            iconRow.waveOut()
             if Motion.shouldReduceMotion {
-                iconRow.waveOut()
-                silhouette.removeAllAnimations()
-                silhouette.isHidden = false
-                silhouette.transform = collapsedTransform
-                silhouette.opacity = 0
-                glass?.layer?.removeAllAnimations()
-                glass?.alphaValue = 0
-                tideline.removeAllAnimations()
-                tideline.opacity = 1
-                tideline.transform = CATransform3DIdentity
+                cancelBarTransitionAnimations()
+                applyCollapsedBackdrop()
                 return
             }
             // 退潮：玻璃退场、水体颜色沉回深色调并归来接管收缩
-            iconRow.waveOut()
             silhouette.isHidden = false
             let retreatOpacity: Float = glass != nil ? Motion.retreatOpacity : 1.0
             if let glass {
                 if let glassLayer = glass.layer {
                     Motion.basic(glassLayer, keyPath: "opacity", to: 0.0,
                                  duration: Motion.glassFadeOut)
-                } else {
-                    glass.alphaValue = 0
                 }
                 Motion.basic(silhouette, keyPath: "backgroundColor", to: Self.waterColor,
                              duration: Motion.glassFadeOut)
@@ -603,16 +600,30 @@ final class TideBarView: NSView {
         iconRow.button(forItem: id)?.frame
     }
 
-    /// 立即回到收起终态（全屏抑制用）
-    private func hardReset() {
+    /// 汐线的常驻呼吸独立于展开与收起。
+    private func cancelBarTransitionAnimations() {
         silhouette.removeAllAnimations()
-        silhouette.isHidden = false
+        glass?.layer?.removeAnimation(forKey: "motion.opacity")
+        for key in ["motion.opacity", "motion.transform.scale.x", "motion.transform.scale.y"] {
+            tideline.removeAnimation(forKey: key)
+        }
+    }
+
+    private func applyCollapsedAppearance() {
+        applyCollapsedBackdrop()
+        iconRow.isHidden = true
+    }
+
+    private func applyCollapsedBackdrop() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+        silhouette.isHidden = true
         silhouette.transform = collapsedTransform
         silhouette.opacity = 0
-        glass?.layer?.removeAllAnimations()
-        glass?.alphaValue = 0
-        iconRow.alphaValue = 0
-        tideline.removeAllAnimations()
+        silhouette.backgroundColor = Self.waterColor
+        glass?.isHidden = true
+        glass?.layer?.opacity = 0
         tideline.opacity = 1
         tideline.transform = CATransform3DIdentity
     }

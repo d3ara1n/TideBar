@@ -932,16 +932,21 @@ final class TideBarController {
         state.effectiveFullscreenBehavior = behavior
         if behavior != previous, behavior != .normal {
             dragCoordinator.invalidate(reason: "fullscreen-policy-changed")
-        }
-
-        if behavior == .hidden {
-            if state.isExpanded { collapse(state, animated: false) }
+            // 策略切入时让退潮立即落定，即使逻辑状态已收起。
+            if state.isExpanded {
+                collapse(state, animated: false)
+            } else {
+                state.view.setExpanded(false, immediate: true)
+            }
             if surgeOriginDisplayID == displayID(of: state.screen) {
                 dismissSurge(animated: false)
             }
             if barSession?.displayID == displayID(of: state.screen) {
                 endBarSession(collapse: false, suppressMouse: false)
             }
+        }
+
+        if behavior == .hidden {
             state.panel.ignoresMouseEvents = true
             if !state.hiddenForFullscreen {
                 state.hiddenForFullscreen = true
@@ -953,16 +958,6 @@ final class TideBarController {
                 state.hiddenForFullscreen = false
                 state.panel.orderFrontRegardless()
                 state.panel.ignoresMouseEvents = !state.isExpanded
-            }
-            // 只在进入点击模式时收起；成功点击后的展开不能被后续全屏轮询撤销。
-            if behavior == .clickToExpand, previous != .clickToExpand {
-                if state.isExpanded { collapse(state, animated: false) }
-                if surgeOriginDisplayID == displayID(of: state.screen) {
-                    dismissSurge(animated: false)
-                }
-                if barSession?.displayID == displayID(of: state.screen) {
-                    endBarSession(collapse: false, suppressMouse: false)
-                }
             }
         }
         syncTidelineClickTarget(state)
