@@ -38,19 +38,24 @@ test('SVG masters rebuild all derivatives without geometry assumptions', async t
     const initial = snapshot(output);
     assert.equal(Object.keys(initial).length, 34);
     await t.test('identical inputs produce identical SVG, PNG, PDF and previews', () => {
+      const composer = join(output, 'composer');
+      const preserved = ['AppIcon.icon/icon.json', 'AppIcon.icns', 'Assets.car'];
+      mkdirSync(join(composer, 'AppIcon.icon'));
+      for (const file of preserved) writeFileSync(join(composer, file), file);
       build();
       assert.deepEqual(snapshot(output), initial);
+      for (const file of preserved) assert.equal(readFileSync(join(composer, file), 'utf8'), file);
     });
     await t.test('palette changes flow to artwork, layers and preview swatches', () => {
       const path = join(sources, 'palettes.json');
       const palettes = JSON.parse(readFileSync(path, 'utf8'));
-      palettes.themes.light.waves = '#234567';
+      palettes.themes.light.waves[1] = '#234567';
       writeFileSync(path, JSON.stringify(palettes));
       build();
       const after = snapshot(output);
       changed(initial, after, ['color/light.svg', 'color/light.png', 'color/light.pdf', 'composer/light/waves.svg', 'composer/light/waves.png', 'previews/color.svg', 'previews/color.png']);
       unchanged(initial, after, ['color/dark.png', 'mono/solid.png', 'composer/light/orb.png', 'previews/mono.svg', 'previews/mono.png', 'menubar/TideBarTemplate.pdf']);
-      assert.match(readFileSync(join(output, 'previews/color.svg'), 'utf8'), /SEA #234567/);
+      assert.match(readFileSync(join(output, 'previews/color.svg'), 'utf8'), /→ #234567/);
     });
     await t.test('replacement geometry, namespace, viewport and reversed overlapping layers work', () => {
       const before = snapshot(output);
@@ -72,9 +77,9 @@ test('SVG masters rebuild all derivatives without geometry assumptions', async t
     });
     await t.test('outline and menu-bar masters own their derivatives', () => {
       const before = snapshot(output);
-      for (const [name, from, to] of [['outline', 'r="35"', 'r="30"'], ['menubar', 'r="42"', 'r="38"']]) {
+      for (const name of ['outline', 'menubar']) {
         const path = join(sources, `${name}.svg`);
-        writeFileSync(path, readFileSync(path, 'utf8').replace(from, to));
+        writeFileSync(path, readFileSync(path, 'utf8').replace('id="orb"', 'id="orb" opacity="0.5"'));
       }
       build();
       const after = snapshot(output);

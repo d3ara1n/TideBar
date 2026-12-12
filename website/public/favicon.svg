@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#181b22"/>
-  <circle cx="32" cy="20" r="9" fill="#e7a09a"/>
-  <path d="M10 30c8 0 10-6 18-6s10 6 18 6 10-6 18-6M10 40c8 0 10-6 18-6s10 6 18 6 10-6 18-6M10 50c8 0 10-6 18-6s10 6 18 6 10-6 18-6" fill="none" stroke="#72c6d0" stroke-linecap="round" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none" width="18" height="18">
+  <defs>
+    <linearGradient id="tide-waves">
+      <stop stop-color="#1473E6"/>
+      <stop offset="1" stop-color="#1DD1B1"/>
+    </linearGradient>
+    <linearGradient id="tide-orb" x2="25%" y2="100%">
+      <stop stop-color="#FFAB74"/>
+      <stop offset="1" stop-color="#FA6148"/>
+    </linearGradient>
+  </defs>
+  <title>TideBar Menu Bar Template</title>
+  <g id="waves" stroke="url(#tide-waves)" stroke-width="2" stroke-linecap="round" color="#1473E6">
+    <path d="M1.5 14H2C6 14 6.5 9.5 10 9.5C13.2 9.5 13 14 16 14H16.5"/>
+  </g>
+  <g id="orb" fill="url(#tide-orb)" color="#FFAB74">
+    <circle cx="10" cy="4.75" r="2.25"/>
+  </g>
 </svg>

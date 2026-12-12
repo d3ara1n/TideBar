@@ -86,7 +86,7 @@ if (( ${#FRAMEWORKS[@]} > 0 )); then
     install_name_tool -add_rpath @loader_path/../Frameworks "$STAGING/Contents/MacOS/$PRODUCT"
 fi
 
-cp brand/composer/AppIcon.icns "$STAGING/Contents/Resources/"
+cp brand/composer/{Assets.car,AppIcon.icns} "$STAGING/Contents/Resources/"
 
 cat > "$STAGING/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -98,6 +98,8 @@ cat > "$STAGING/Contents/Info.plist" <<EOF
     <key>CFBundleExecutable</key>
     <string>TideBar</string>
     <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>dev.dearain.TideBar</string>
