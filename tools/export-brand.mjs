@@ -6,7 +6,8 @@ import { buildPreviews } from './build-brand-preview.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const tools = join(project, 'tools');
-export const generatedDirectories = ['mono', 'color', 'menubar', 'composer', 'previews'];
+// composer/ 还包含可编辑的 .icon 工程和兼容图标，只发布分层子目录。
+export const generatedDirectories = ['mono', 'color', 'menubar', 'composer/light', 'composer/dark', 'previews'];
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
@@ -32,17 +33,21 @@ function palettesAt(sources) {
   }
   for (const theme of ['light', 'dark']) {
     for (const layer of ['waves', 'orb']) {
-      if (!/^#[0-9a-f]{6}$/i.test(palettes.themes?.[theme]?.[layer] ?? '')) {
-        throw new Error(`palettes.json: themes.${theme}.${layer} must be #RRGGBB.`);
+      const stops = palettes.themes?.[theme]?.[layer];
+      if (!Array.isArray(stops) || stops.length !== 2 || !stops.every(color => typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color))) {
+        throw new Error(`palettes.json: themes.${theme}.${layer} requires two #RRGGBB stops.`);
       }
     }
   }
   return palettes;
 }
 export function transformSVG(source, { size = 1024, waves = 'currentColor', orb = 'currentColor', layer = 'all' } = {}) {
+  const [waveStart, waveEnd = ''] = Array.isArray(waves) ? waves : [waves];
+  const [orbStart, orbEnd = ''] = Array.isArray(orb) ? orb : [orb];
+  const params = { size, layer, waves: waveStart, waveEnd, orb: orbStart, orbEnd };
   return run('xsltproc', [
     '--nonet', '--novalid',
-    ...Object.entries({ size, waves, orb, layer }).flatMap(([key, value]) => ['--stringparam', key, String(value)]),
+    ...Object.entries(params).flatMap(([key, value]) => ['--stringparam', key, String(value)]),
     join(tools, 'brand-transform.xsl'), source,
   ]);
 }
@@ -107,7 +112,7 @@ export function buildBrand({ sources = join(project, 'brand/sources'), output = 
     const result = run('swift', ['-module-cache-path', moduleCache, join(tools, 'verify-brand.swift'), stage, layerOrder.join(',')]);
     process.stdout.write(result);
     // 全部生成并验证后才发布。出错时恢复已有成品，母版与说明从不参与替换。
-    mkdirSync(output, { recursive: true });
+    for (const parent of [output, work]) mkdirSync(join(parent, 'composer'), { recursive: true });
     const published = [], backups = [];
     try {
       for (const directory of generatedDirectories) {

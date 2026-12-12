@@ -5,12 +5,12 @@
   },
   "themes": {
     "light": {
-      "waves": "#276C78",
-      "orb": "#D6786B"
+      "waves": ["#1473E6", "#1DD1B1"],
+      "orb": ["#FFAB74", "#FA6148"]
     },
     "dark": {
-      "waves": "#72C6D0",
-      "orb": "#E7A09A"
+      "waves": ["#478BFF", "#55F3DF"],
+      "orb": ["#FFF5B0", "#FFB653"]
     }
   }
 }

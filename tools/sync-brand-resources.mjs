@@ -3,11 +3,14 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   renameSync,
   rmSync,
+  writeFileSync,
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { transformSVG } from './export-brand.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const sourceRoot = join(project, 'brand');
@@ -19,6 +22,7 @@ const resources = [
 ];
 
 export function syncBrandResources({ source = sourceRoot, target = destination } = {}) {
+  mkdirSync(join(project, '.build'), { recursive: true });
   const stageRoot = mkdtempSync(join(project, '.build', 'brand-sync-'));
   const staged = join(stageRoot, 'Brand');
   mkdirSync(staged);
@@ -46,8 +50,26 @@ export function syncBrandResources({ source = sourceRoot, target = destination }
   }
 }
 
+function syncIconAndWebsite() {
+  const assets = join(sourceRoot, 'composer/AppIcon.icon/Assets');
+  const web = join(project, 'website/public');
+  const { themes } = JSON.parse(readFileSync(join(sourceRoot, 'sources/palettes.json'), 'utf8'));
+  mkdirSync(assets, { recursive: true });
+  for (const theme of ['light', 'dark']) {
+    for (const layer of ['waves', 'orb']) {
+      copyFileSync(join(sourceRoot, 'composer', theme, `${layer}.png`), join(assets, `${theme}-${layer}.png`));
+    }
+    const mark = transformSVG(join(sourceRoot, 'sources/menubar.svg'), { ...themes[theme], size: 18 });
+    writeFileSync(join(web, `brand-${theme}.svg`), mark);
+  }
+  copyFileSync(join(web, 'brand-light.svg'), join(web, 'favicon.svg'));
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { syncBrandResources(); }
+  try {
+    syncBrandResources();
+    syncIconAndWebsite();
+  }
   catch (error) {
     console.error(`Brand resource sync failed: ${error.message}`);
     process.exitCode = 1;

@@ -5,6 +5,8 @@
   <xsl:param name="size" select="1024"/>
   <xsl:param name="waves" select="'currentColor'"/>
   <xsl:param name="orb" select="'currentColor'"/>
+  <xsl:param name="waveEnd" select="''"/>
+  <xsl:param name="orbEnd" select="''"/>
   <xsl:param name="layer" select="'all'"/>
   <xsl:key name="ids" match="*[@id]" use="@id"/>
 
@@ -18,6 +20,9 @@
     </xsl:if>
     <xsl:if test="//*[@id and count(key('ids', @id)) != 1]">
       <xsl:message terminate="yes">SVG IDs must be unique.</xsl:message>
+    </xsl:if>
+    <xsl:if test="key('ids', 'tide-waves') or key('ids', 'tide-orb')">
+      <xsl:message terminate="yes">Gradient IDs tide-waves and tide-orb are reserved.</xsl:message>
     </xsl:if>
     <xsl:if test="not(s:svg/@fill = 'none' or s:svg/@fill = 'currentColor')">
       <xsl:message terminate="yes">SVG root fill must explicitly be none or currentColor; implicit black cannot inherit palette colors.</xsl:message>
@@ -54,8 +59,35 @@
       <xsl:apply-templates select="@*[name() != 'width' and name() != 'height']"/>
       <xsl:attribute name="width"><xsl:value-of select="$size"/></xsl:attribute>
       <xsl:attribute name="height"><xsl:value-of select="$size"/></xsl:attribute>
+      <xsl:if test="$waveEnd or $orbEnd">
+        <defs xmlns="http://www.w3.org/2000/svg">
+          <xsl:if test="$waveEnd and $layer != 'orb'">
+            <linearGradient id="tide-waves">
+              <stop stop-color="{$waves}"/>
+              <stop offset="1" stop-color="{$waveEnd}"/>
+            </linearGradient>
+          </xsl:if>
+          <xsl:if test="$orbEnd and $layer != 'waves'">
+            <linearGradient id="tide-orb" x2="25%" y2="100%">
+              <stop stop-color="{$orb}"/>
+              <stop offset="1" stop-color="{$orbEnd}"/>
+            </linearGradient>
+          </xsl:if>
+        </defs>
+      </xsl:if>
       <xsl:apply-templates select="node()"/>
     </xsl:copy>
+  </xsl:template>
+
+  <!-- 只给母版中显式着色的填充和描边加渐变，保留 none 和单色继承。 -->
+  <xsl:template match="@stroke[.='currentColor'] | @fill[.='currentColor']">
+    <xsl:variable name="group" select="ancestor::s:g[parent::s:svg]/@id"/>
+    <xsl:choose>
+      <xsl:when test="($group='waves' and $waveEnd) or ($group='orb' and $orbEnd)">
+        <xsl:attribute name="{name()}">url(#tide-<xsl:value-of select="$group"/>)</xsl:attribute>
+      </xsl:when>
+      <xsl:otherwise><xsl:copy/></xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <xsl:template match="/s:svg/s:g[@id='waves' or @id='orb']">

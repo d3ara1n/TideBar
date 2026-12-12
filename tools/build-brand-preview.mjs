@@ -20,7 +20,7 @@ export function buildPreviews(root, palettes) {
   mkdirSync(join(root, 'previews'), { recursive: true });
   const save = (name, parts) => writeFileSync(join(root, `previews/${name}.svg`), [...parts, '</svg>'].join('\n') + '\n');
 
-  const mono = start('TideBar / Monochrome marks', 'Original vector artwork · Transparent wave cutouts · No app-icon background');
+  const mono = start('TideBar / Monochrome marks', 'Tide Line · Transparent backgrounds · No app-icon background');
   for (const [row, variant] of ['solid', 'outline'].entries()) {
     for (const [column, dark] of [false, true].entries()) {
       const x = 24 + column * 588, y = 102 + row * 500;
@@ -40,19 +40,20 @@ export function buildPreviews(root, palettes) {
   mono.push(text(40, 1140, 'Standard marks at 100%. The optical-size menu-bar template is shown in the color comparison.'));
   save('mono', mono);
 
-  const color = start('TideBar / Sea & Sky', 'Solid-color artwork · Transparent backgrounds · No baked-in lighting or shadows');
+  const color = start('TideBar / Tide Line', 'Two-tone gradients · Transparent backgrounds · No baked-in lighting or shadows');
   for (const [column, theme] of ['light', 'dark'].entries()) {
     const x = 24 + column * 588, dark = theme === 'dark';
     const fg = dark ? '#f4f5f7' : '#191b22', muted = dark ? '#a8acb6' : '#72757d';
     color.push(`<rect x="${x}" y="102" width="564" height="570" rx="16" fill="${dark ? '#191b22' : '#ffffff'}"/>`);
-    color.push(text(x + 24, 140, dark ? 'Dark / Moonlit water' : 'Light / Sunlit water', 18, fg));
+    color.push(text(x + 24, 140, dark ? 'Dark / Deep Sea' : 'Light / Sea Salt', 18, fg));
     color.push(image(`color/${theme}.svg`, x + 122, 152, 320));
     for (const [index, size] of [32, 64, 128].entries()) {
       const center = x + [98, 260, 448][index];
       color.push(image(`color/${theme}.svg`, center - size / 2, 524 - size / 2, size));
       color.push(text(center - 16, 605, `${size}px`, 12, muted));
     }
-    color.push(text(x + 24, 645, `SEA ${palettes.themes[theme].waves}     ORB ${palettes.themes[theme].orb}`, 13, muted));
+    const { waves, orb } = palettes.themes[theme];
+    color.push(text(x + 24, 645, `LINE ${waves.join(' → ')}     ORB ${orb.join(' → ')}`, 13, muted));
   }
   color.push('<rect x="24" y="692" width="1152" height="420" rx="16" fill="#ffffff"/>');
   color.push(text(48, 732, 'Menu bar / Optical-size template', 18, '#191b22'));

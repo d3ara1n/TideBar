@@ -1,25 +1,30 @@
 #!/bin/bash
-# 从 Icon Composer 源文件 (brand/composer/app.icon) 生成传统 AppIcon.icns。
-# 仅本地改图后运行，产物提交仓库；CI 构建只消费成品，不依赖 ictool。
+# 从同一个 Icon Composer 工程生成双外观资源、兼容图标和系统渲染预览。
+# 本地改图后运行，CI 只消费成品。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 ICTOOL="/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool"
-SRC="brand/composer/app.icon"
-OUT="brand/composer/AppIcon.icns"
-SET="$(mktemp -d)/AppIcon.iconset"
-mkdir -p "$SET"
+OUT="brand/composer"
+SRC="$OUT/AppIcon.icon"
+mkdir -p .build
+WORK="$(mktemp -d .build/app-icon.XXXXXX)"
+trap 'rm -rf "$WORK"' EXIT
 
-for pair in 16:1 16:2 32:1 32:2 128:1 128:2 256:1 256:2 512:1 512:2; do
-    size=${pair%%:*}
-    scale=${pair##*:}
-    name="icon_${size}x${size}"
-    [[ $scale == 2 ]] && name="${name}@2x"
+# 名称和最低系统与 build-app.sh 的 Info.plist 对齐。
+xcrun actool "$SRC" --compile "$WORK" --app-icon AppIcon \
+    --platform macosx --target-device mac --minimum-deployment-target 14.0 \
+    --output-partial-info-plist "$WORK/icon.plist" --warnings --errors --output-format human-readable-text
+for key in CFBundleIconFile CFBundleIconName; do
+    [[ "$(plutil -extract "$key" raw "$WORK/icon.plist")" == AppIcon ]]
+done
+for rendition in Default Dark; do
     "$ICTOOL" "$SRC" --export-image \
-        --output-file "$SET/${name}.png" \
-        --platform macOS --rendition Default \
-        --width "$size" --height "$size" --scale "$scale" >/dev/null
+        --output-file "$WORK/$rendition.png" \
+        --platform macOS --rendition "$rendition" \
+        --width 256 --height 256 --scale 1 >/dev/null
 done
 
-iconutil -c icns -o "$OUT" "$SET"
-echo "生成 $OUT ($(du -h "$OUT" | cut -f1))"
+test -s "$WORK/Assets.car"
+test -s "$WORK/AppIcon.icns"
+mv "$WORK"/{Assets.car,AppIcon.icns,Default.png,Dark.png} "$OUT/"

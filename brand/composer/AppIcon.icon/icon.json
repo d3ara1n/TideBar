@@ -1,22 +1,38 @@
 {
-  "fill" : {
-    "automatic-gradient" : "srgb:1.00000,1.00000,1.00000,1.00000"
-  },
+  "fill-specializations" : [
+    {
+      "value" : {
+        "linear-gradient" : [
+          "srgb:1.00000,1.00000,1.00000,1.00000",
+          "srgb:0.87451,0.91373,0.93333,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.14118,0.23529,0.33725,1.00000",
+          "srgb:0.02745,0.07059,0.14118,1.00000"
+        ]
+      }
+    }
+  ],
   "groups" : [
     {
       "blur-material" : null,
       "hidden" : false,
       "layers" : [
         {
-          "image-name" : "waves 2.png",
-          "name" : "waves 2"
+          "image-name" : "light-waves.png",
+          "name" : "Tide Line"
         },
         {
-          "image-name" : "orb 2.png",
-          "name" : "orb 2"
+          "image-name" : "light-orb.png",
+          "name" : "Orb"
         }
       ],
-      "name" : "Light",
+      "name" : "Sea Salt",
       "opacity-specializations" : [
         {
           "appearance" : "dark",
@@ -32,27 +48,27 @@
       },
       "shadow" : {
         "kind" : "neutral",
-        "opacity" : 0.5
+        "opacity" : 0.3
       },
       "specular" : true,
       "translucency" : {
         "enabled" : true,
-        "value" : 0.5
+        "value" : 0.18
       }
     },
     {
       "hidden" : false,
       "layers" : [
         {
-          "image-name" : "waves.png",
-          "name" : "waves"
+          "image-name" : "dark-waves.png",
+          "name" : "Tide Line"
         },
         {
-          "image-name" : "orb.png",
-          "name" : "orb"
+          "image-name" : "dark-orb.png",
+          "name" : "Orb"
         }
       ],
-      "name" : "Dark",
+      "name" : "Deep Sea",
       "opacity-specializations" : [
         {
           "value" : 0
@@ -71,18 +87,17 @@
       },
       "shadow" : {
         "kind" : "neutral",
-        "opacity" : 0.5
+        "opacity" : 0.3
       },
       "translucency" : {
         "enabled" : true,
-        "value" : 0.5
+        "value" : 0.18
       }
     }
   ],
   "supported-platforms" : {
-    "circles" : [
-      "watchOS"
-    ],
-    "squares" : "shared"
+    "squares" : [
+      "macOS"
+    ]
   }
 }
