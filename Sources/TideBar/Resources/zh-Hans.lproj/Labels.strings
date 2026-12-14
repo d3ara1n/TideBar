@@ -9,17 +9,17 @@
 "iconSize.spacious" = "宽松";
 
 "brightness.automatic" = "自动";
-"brightness.low" = "低";
+"brightness.low" = "柔和";
 "brightness.standard" = "标准";
-"brightness.high" = "高";
+"brightness.high" = "明亮";
 
 "animation.standard" = "标准";
 "animation.gentle" = "柔和";
 "animation.fast" = "快速";
 
 "reducedMotion.automatic" = "跟随系统";
-"reducedMotion.alwaysOff" = "始终关闭";
-"reducedMotion.alwaysOn" = "始终开启";
+"reducedMotion.alwaysOff" = "标准";
+"reducedMotion.alwaysOn" = "减弱";
 
 "fullscreen.clickToExpand" = "点击展开";
 "fullscreen.normal" = "正常显示";

@@ -8,9 +8,9 @@
 "iconSize.standard" = "Standard";
 "iconSize.spacious" = "Spacious";
 
-"brightness.automatic" = "Automatic";
+"brightness.automatic" = "Auto";
 "brightness.low" = "Low";
-"brightness.standard" = "Standard";
+"brightness.standard" = "Medium";
 "brightness.high" = "High";
 
 "animation.standard" = "Standard";
@@ -18,8 +18,8 @@
 "animation.fast" = "Fast";
 
 "reducedMotion.automatic" = "Follow System";
-"reducedMotion.alwaysOff" = "Always Off";
-"reducedMotion.alwaysOn" = "Always On";
+"reducedMotion.alwaysOff" = "Full";
+"reducedMotion.alwaysOn" = "Reduced";
 
 "fullscreen.clickToExpand" = "Click to Expand";
 "fullscreen.normal" = "Normal";

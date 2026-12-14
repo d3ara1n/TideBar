@@ -1,171 +1,130 @@
 // 通用动作与状态
 "action.cancel" = "Cancel";
 "action.remove" = "Remove";
-"action.checkNow" = "Check Now";
 "action.openSystemSettings" = "Open System Settings";
-"state.available" = "Available";
-"state.pending" = "Pending access";
 "state.granted" = "Granted";
 "state.notGranted" = "Not granted";
 
-// 窗口与侧栏
+// 窗口、标题栏与标签页
 "window.title" = "TideBar";
 "window.title.development" = "Development Preview";
-"sidebar.section.app" = "TideBar";
-"sidebar.section.system" = "System";
-"page.general" = "General";
-"page.pinned" = "Pinned Items";
-"page.widgets" = "Widgets";
-"page.windows" = "Window Management";
-"page.appearance" = "Appearance & Interaction";
-"page.shortcuts" = "Shortcuts";
-"page.dock" = "Dock & Recovery";
-"page.about" = "About";
-"page.developer" = "Developer";
+"tab.general" = "General";
+"tab.appearance" = "Appearance";
+"tab.items" = "Items";
+"tab.shortcuts" = "Shortcuts";
+"toolbar.takeover.accessibility" = "Enable TideBar";
+"toolbar.state.active" = "Active";
+"toolbar.state.off" = "Off";
+"toolbar.state.drifted" = "Changed";
+"toolbar.state.attention" = "Attention";
+"toolbar.tooltip.active" = "TideBar is active and replacing the system Dock's visible entrance. Turn off to restore the macOS Dock.";
+"toolbar.tooltip.off" = "Turn on to hide the system Dock's visible entrance and enable TideBar along the bottom edge.";
+"toolbar.tooltip.drifted" = "System Dock settings have changed. Re-apply from the banner below, or turn off to restore the macOS Dock.";
+"toolbar.tooltip.attention" = "System Dock settings need attention. See the banner below.";
+"toolbar.devPreview" = "Dev Preview";
+"toolbar.devPreview.help" = "Development preview does not modify the system Dock; setting changes are discarded on exit.";
 
-// 通用（登录项与软件更新仅正式运行展示）
-"general.header.title" = "General";
-"general.header.description" = "Startup, updates, and app language.";
-"general.section.login" = "Startup";
-"general.loginItem" = "Launch TideBar at Login";
-"general.loginItemFooter" = "Also manageable in System Settings › General › Login Items.";
-"general.loginItemRequiresApproval" = "Approval pending — allow TideBar in System Settings › General › Login Items.";
-"general.openLoginItemsSettings" = "Open System Settings";
-"general.section.update" = "Software Update";
+// Dock 接管确认与异常告警横幅
+"dock.banner.drifted.title" = "System Dock settings have changed";
+"dock.banner.drifted.message" = "Current Dock settings no longer match TideBar's takeover configuration.";
+"dock.banner.reapply" = "Re-apply";
+"dock.banner.manualRecovery.title" = "Can't restore the macOS Dock automatically";
+"dock.banner.manualRecovery.message" = "The Dock settings saved before takeover are missing, so automatic restore isn't safe.";
+"dock.banner.failed.title" = "System Dock needs attention";
+"dock.banner.retry" = "Retry";
+"takeover.confirmTitle" = "Enable TideBar?";
+"takeover.confirmEnable" = "Enable";
+"takeover.confirmMessage" = "TideBar saves and adjusts only the Dock settings it needs, then restarts the Dock without closing your apps. Your Dock size and magnification stay unchanged.";
+"restore.confirmTitle" = "Turn off TideBar and restore the macOS Dock?";
+"restore.confirmAction" = "Turn Off & Restore";
+"restore.confirmMessage" = "TideBar restores the Dock settings saved before takeover and stops the tide line at the bottom of the screen.";
+
+// 通用
+"general.section.permissions" = "Permissions";
+"general.accessibility.title" = "Accessibility";
+"general.accessibility.description" = "Lists app windows, restores minimized windows, and detects fullscreen apps.";
+"general.accessibility.footerGranted" = "Ready to use. If you just granted access, restart TideBar to observe apps that were already open. TideBar never requests screen recording.";
+"general.accessibility.footerNotGranted" = "Without Accessibility access, TideBar can still launch and switch apps, but cannot list windows or detect fullscreen spaces. TideBar never requests screen recording.";
+"general.section.startupUpdates" = "Startup & Updates";
+"general.loginItem" = "Launch TideBar at login";
+"general.loginItemFooter" = "Login items can also be managed in System Settings › General › Login Items.";
+"general.loginItemRequiresApproval" = "Approval pending in System Settings › General › Login Items.";
 "general.automaticChecks" = "Check for updates automatically";
+"general.softwareUpdate" = "Software update";
 "general.checkForUpdates" = "Check for Updates…";
 "general.section.language" = "Language";
 "general.language" = "App language";
 "general.language.footer" = "Changes apply immediately across TideBar.";
+"general.section.about" = "About";
+"about.name" = "TideBar";
+"about.tagline" = "An open-source window taskbar for macOS";
+"about.version" = "Version %@ (Build %@)";
+"about.devVersion" = "Development build";
+"about.feedbackLink" = "GitHub Issues";
+"about.footer" = "Requires macOS 14 or later · © %ld dearain";
 
-// 操作横幅（OperationKind）
-"op.working.enabling" = "Enabling TideBar…";
-"op.working.restoring" = "Restoring the macOS Dock…";
-"op.working.repairing" = "Re-applying takeover settings…";
-"op.working.checking" = "Checking the system Dock…";
-"op.success.takeoverActive" = "TideBar is enabled and the system Dock settings are healthy.";
-"op.success.restored" = "TideBar is off and the macOS Dock has been restored.";
-"op.success.checkHealthy" = "System Dock settings are healthy.";
-"op.success.checkNotEnabled" = "TideBar hasn't taken over yet.";
-"op.failure.drifted" = "System Dock settings are still inconsistent — check again.";
-"op.failure.manualRecovery" = "The Dock configuration saved before takeover is missing, so automatic restore isn't possible.";
+// 开发者（仅开发运行）
+"developer.header.title" = "Development Preview";
+"developer.section.onboarding" = "Onboarding";
+"developer.replayOnboarding" = "Replay Tour…";
+"developer.environment.mode" = "Run mode";
+"developer.environment.modeValue" = "Development preview (swift run)";
+"developer.environment.note" = "Reads persisted settings from TideBar.app; changes made here are discarded on exit and the system Dock is never modified.";
 
-// Dock 接管与恢复
-"dock.header.description" = "Inspect the system Dock takeover configuration, and check, repair, or restore it when needed.";
-"dock.state.notEnabled.title" = "TideBar hasn't taken over";
-"dock.state.notEnabled.message" = "Once enabled, TideBar hides the system Dock's visible entrance and provides app and window access along the bottom edge of the screen.";
-"dock.state.takeover.title" = "TideBar is running";
-"dock.state.takeover.message" = "The system Dock's visible entrance has been replaced by TideBar. The tide line rests at the bottom of the screen and rises as you approach.";
-"dock.state.drifted.title" = "System Dock settings have changed";
-"dock.state.drifted.message" = "TideBar found the current Dock settings inconsistent with its takeover configuration. You can re-apply TideBar's settings, or turn TideBar off and restore the original ones.";
-"dock.state.manualRecovery.title" = "Can't restore the macOS Dock automatically";
-"dock.state.manualRecovery.message" = "TideBar can't find the Dock settings saved before takeover, so it can't perform an automatic restore safely. See the recovery notes, or reach out to support for manual steps.";
-"dock.state.failed.title" = "System Dock needs attention";
-"dock.reapply" = "Re-apply Takeover Settings";
-"dock.section.maintenance" = "Maintenance & Recovery";
-"dock.maintenance.footer" = "Re-applying overwrites the Dock settings TideBar needs and restarts the Dock. Restoring uses the settings saved before takeover.";
-"dock.section.recent" = "Recent Activity";
-"takeover.confirmTitle" = "Enable Dock takeover?";
-"takeover.confirmEnable" = "Enable";
-"takeover.confirmMessage" = "TideBar will save and apply only the Dock settings it needs, then restart the Dock without closing your apps. Your Dock size and magnification settings stay unchanged.";
-"restore.confirmTitle" = "Turn off TideBar and restore the macOS Dock?";
-"restore.confirmAction" = "Turn Off & Restore";
-"restore.confirmMessage" = "TideBar will restore the Dock settings saved before takeover and stop the tide line at the bottom of the screen.";
-"restore.action" = "Turn Off TideBar & Restore macOS Dock";
+// 外观
+"appearance.preview.collapsed" = "Collapsed";
+"appearance.preview.expanded" = "Expanded";
+"appearance.section.look" = "Appearance";
+"appearance.theme" = "Theme";
+"appearance.iconSize" = "Icon size";
+"appearance.brightness" = "Tide line brightness";
+"appearance.look.footer" = "Tide line brightness only changes the resting line visibility, not the approach hot zone.";
+"appearance.section.motion" = "Motion";
+"appearance.motion" = "Motion effects";
+"appearance.animation" = "Expansion speed";
+"appearance.motion.footerNormal" = "Follow System respects macOS Accessibility › Display › Reduce Motion.";
+"appearance.motion.footerReduced" = "Expansion speed is disabled while motion effects are reduced.";
+"appearance.section.fullscreen" = "Fullscreen Apps";
+"appearance.fullscreen" = "Behavior in fullscreen";
+"appearance.fullscreen.needsAccessibility" = "Fullscreen detection requires Accessibility access.";
+"appearance.fullscreen.footer" = "Click to Expand opens only when you click the tide line; Fully Hidden removes the tide line in fullscreen spaces.";
 
-// 固定项目
-"pinned.header.description" = "Keep apps, files, and folders within reach. Pinned items are references; their original resources stay where they are.";
-"pinned.empty" = "No pinned items yet.";
-"pinned.add" = "Add Apps…";
-"pinned.addResources" = "Add Files or Folders…";
-"pinned.reset" = "Restore Defaults";
-"pinned.section.header" = "Pinned to TideBar";
-"pinned.section.footer" = "Reorder by dragging items on TideBar. Right-click or hover to remove; removing a pinned reference never deletes its resource or quits its app.";
-"pinned.resetConfirmTitle" = "Replace all pinned items with defaults?";
-"pinned.notInstalled" = "Resource unavailable";
-"pinned.searchPlaceholder" = "Search apps";
-"pinned.scanning" = "Scanning installed apps…";
-"pinned.selectedCount" = "%ld selected";
-"pinned.addShort" = "Add";
-"pinned.pinnedBadge" = "Pinned";
-"widgets.header.description" = "Add and remove TideBar widgets. Each widget keeps its own data inside the TideBar item.";
-"widgets.empty" = "No widgets yet.";
-"widgets.add" = "Add Widget…";
-"widgets.section.header" = "Widgets on TideBar";
-"widgets.section.footer" = "Reorder by dragging on TideBar. Widget contents are edited inline in their Surge panel.";
+// 条目（固定项与小工具）
+"items.section.header" = "Pinned to TideBar";
+"items.section.footer" = "Drag rows here to set the default launch order, or drag directly on TideBar to reorder live. Removing a pinned item never deletes its file or quits its app.";
+"items.empty" = "No pinned items yet.";
+"items.addApps" = "Add Apps…";
+"items.addResources" = "Add Files…";
+"items.addWidget" = "Add Widget…";
+"items.reset" = "Restore Defaults";
+"items.resetConfirmTitle" = "Restore default pinned apps?";
+"items.resetConfirmMessage" = "Replaces pinned apps and files with the default set. Your widgets are kept.";
+"items.unavailable" = "Resource unavailable";
+"items.kind.directory" = "Folder";
+"items.kind.file" = "File";
+"items.kind.widget" = "Widget · %@";
+"items.searchPlaceholder" = "Search apps";
+"items.scanning" = "Scanning installed apps…";
+"items.selectedCount" = "%ld selected";
+"items.addShort" = "Add";
+"items.pinnedBadge" = "Pinned";
 "widgets.applicationLauncher" = "App Collection";
 "widgets.applicationLauncher.description" = "Keep favorite applications one surge away.";
+"widgets.taskTray" = "Task Tray";
+"widgets.taskTray.description" = "Drop files to convert images or remove quarantine.";
 "widgets.picker.title" = "Add a Widget";
 "widgets.picker.footer" = "Widget contents and names are edited inline in each widget's Surge panel.";
 "widgets.removeConfirmTitle" = "Remove this widget?";
 "widgets.removeConfirmAction" = "Remove Widget";
 "widgets.removeConfirmMessage" = "Remove %@ and clear its saved contents?";
 
-// 窗口管理（含权限）
-"windows.header.description" = "TideBar's core skill: minimized windows and extra windows all become directly reachable.";
-"windows.section.capabilities" = "Capabilities";
-"windows.cap.windowList.title" = "Window list";
-"windows.cap.windowList.description" = "Expands every window of an app under its icon.";
-"windows.cap.minimizeRestore.title" = "Minimized window restore";
-"windows.cap.minimizeRestore.description" = "Clicking a window restores it and brings it to the front.";
-"windows.section.requirements" = "Requirements";
-"windows.accessibilityLabel" = "Accessibility access";
-"windows.footer.granted" = "Window management is ready to run. If you just approved access, restart TideBar to start watching apps that are already open.";
-"windows.footer.notGranted" = "Accessibility access is used to list windows, identify minimized and fullscreen states, and bring forward or close the window you choose.";
-"windows.section.privacy" = "Privacy";
-"windows.privacy.note" = "TideBar never requests screen recording.";
-
-// 外观与交互
-"appearance.header.description" = "Tune the theme, the tide line, expansion animation, and the icon bar.";
-"appearance.section.theme" = "Appearance";
-"appearance.theme" = "Theme";
-"appearance.theme.footer" = "The selected theme applies to the Settings window, the tide line, Surge, and app menus.";
-"appearance.iconSize" = "App icon size";
-"appearance.brightness" = "Tide line brightness";
-"appearance.section.tideline" = "Tide Line & Icon Bar";
-"appearance.tideline.footer" = "Icon size adjusts the icon slots as well; tide line brightness only affects the resting look, not the approach hot zone.";
-"appearance.animation" = "Expansion animation";
-"appearance.reducedMotion" = "Reduce motion";
-"appearance.section.animation" = "Animation";
-"appearance.animation.footer" = "Reduce motion overrides the system setting; Always Off keeps the spring and movement effects.";
-"appearance.fullscreen" = "Behavior in fullscreen apps";
-"appearance.section.fullscreen" = "Fullscreen Spaces";
-"appearance.fullscreen.footer" = "Fullscreen detection requires Accessibility access. Click to Expand opens the bar when you click the tide line; moving nearby does not open it. Fully Hidden removes the tide line. If fullscreen status cannot be determined, normal interaction remains available.";
-
 // 快捷键
-"shortcuts.header.description" = "Set global shortcuts and the commit delay for quick switching.";
-"shortcuts.toggle" = "Show/Hide TideBar";
-"shortcuts.cycle" = "Quick switch apps";
 "shortcuts.section.global" = "Global Shortcuts";
-"shortcuts.global.footer" = "Click a shortcut field and press the new combination. While recording, TideBar's hot keys pause automatically; press Esc to cancel, Delete to clear.";
-"shortcuts.commitDelay" = "Commit delay";
+"shortcuts.toggle" = "Show / Hide TideBar";
+"shortcuts.cycle" = "Switch apps";
+"shortcuts.global.footer" = "Click a field and press a new shortcut. Press Esc to cancel, Delete to clear.";
+"shortcuts.section.switcher" = "App Switcher";
+"shortcuts.commitDelay" = "Auto-confirm delay";
 "shortcuts.delayValue" = "%.1f s";
-"shortcuts.section.switcher" = "Quick Switch";
-"shortcuts.switcher.footer" = "After you stop interacting for this long, TideBar commits the current selection and ends the quick-switch session.";
+"shortcuts.switcher.footer" = "Press Switch apps repeatedly to cycle; after pausing for this long, TideBar activates the selected app. Press Return to switch immediately, or Esc to cancel.";
 "shortcuts.resetDefaults" = "Restore Default Shortcuts & Delay";
-
-// 关于
-"about.header.title" = "About TideBar";
-"about.header.description" = "Launch apps, switch windows, and open pinned files and folders.";
-"about.name" = "TideBar";
-"about.tagline" = "An open-source window taskbar for macOS";
-"about.version" = "Version %@ (Build %@)";
-"about.devVersion" = "development build";
-"about.systemRequirements" = "Requirements";
-"about.requirementsValue" = "macOS 14 or later";
-"about.copyright" = "Copyright";
-"about.feedback" = "Feedback";
-
-// 开发者（仅开发运行）
-"developer.header.title" = "Developer";
-"developer.header.description" = "Tools and environment notes for development runs.";
-"developer.section.onboarding" = "Onboarding";
-"developer.replayOnboarding" = "Replay Tour…";
-"developer.replayOnboarding.footer" = "Replays the first-launch tour from the beginning.";
-"developer.section.environment" = "Environment";
-"developer.environment.mode" = "Run mode";
-"developer.environment.modeValue" = "Development preview (swift run)";
-"developer.environment.note" = "Reads persisted settings from the release TideBar.app; changes made here are discarded when the process exits.";
-
-"widgets.taskTray" = "Task Tray";
-"widgets.taskTray.description" = "Drop files to convert images or remove quarantine.";
