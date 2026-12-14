@@ -68,7 +68,7 @@ Dock 大小和放大效果由用户管理；Mission Control / App Exposé 若显
 3. **全屏观感由设置解决**：FullscreenBehavior 三档（clickToExpand 点击展开 / normal 正常展开 / hidden 完全隐藏），不引入避让机制。
 4. **不采用私有 CoreDock API**：不把私有 API 作为长期基础设施（系统版本兼容性与维护成本不可控）；短期实验可单独验证。
 5. **开发与正式行为对齐，仅隔离系统副作用**：开发运行（`swift run`）与正式接管态行为一致——可收起/展开、角标镜像、全屏策略、快捷键注册全部生效；差异仅限三类系统副作用：不写系统 Dock（无接管与还原）、配置不落盘（内存覆盖层，读正式域）、bundle 依赖能力不启用（登录项、Sparkle 更新）。开发栏悬浮屏幕中央（热区随行），与系统 Dock 并存互不干扰。
-6. **不做常驻自动自愈**：不运行 Dock 配置轮询计时器，不引入后台 helper 或 LaunchAgent；漂移只告警，设置界面显示警告信息条，用户点击「立即检查并修复」后才重新应用接管参数。
+6. **不做常驻自动自愈**：不运行 Dock 配置轮询计时器，不引入后台 helper 或 LaunchAgent；打开设置时自动校验一次，漂移或异常时在设置窗口顶部显示告警横幅，由用户点击「重新应用」才重新应用接管参数。启用与恢复由设置窗口标题栏总开关触发并经确认。
 
 ## 交互与鼠标态约定
 
@@ -214,7 +214,7 @@ Dock 大小和放大效果由用户管理；Mission Control / App Exposé 若显
 ## 自更新与发布管道（Sparkle）
 
 1. **Sparkle 2 作为专项依赖例外**：与 KeyboardShortcuts 同例，单用途事实标准，不构成通用 UI 大依赖先例；binary framework，接入时随包分发。
-2. **发布侧管道与应用侧一体落地**：EdDSA 密钥（私钥存 `~/.signing/tidebar/`，与签名证书同处；公钥固化在 Info.plist `SUPublicEDKey`）、`SUFeedURL` 指向 GitHub Releases 固定跳转、appcast 随 release 自动生成；应用侧 `UpdateCoordinator` 包装 `SPUStandardUpdaterController`，入口在设置页「关于」，自动检查每日一拍（`SUScheduledCheckInterval=86400`）。Sparkle.framework 随包分发（`Contents/Frameworks/`，保留官方 Developer ID 签名不重签，外层 app 签名封印嵌套完整性）。开发路径（swift run 裸可执行）不启动 updater，UI 禁用并提示，沿用「开发与发布启动路径分离」。
+2. **发布侧管道与应用侧一体落地**：EdDSA 密钥（私钥存 `~/.signing/tidebar/`，与签名证书同处；公钥固化在 Info.plist `SUPublicEDKey`）、`SUFeedURL` 指向 GitHub Releases 固定跳转、appcast 随 release 自动生成；应用侧 `UpdateCoordinator` 包装 `SPUStandardUpdaterController`，入口在设置页「通用」，自动检查每日一拍（`SUScheduledCheckInterval=86400`）。Sparkle.framework 随包分发（`Contents/Frameworks/`，保留官方 Developer ID 签名不重签，外层 app 签名封印嵌套完整性）。开发路径（swift run 裸可执行）不启动 updater，UI 禁用并提示，沿用「开发与发布启动路径分离」。
 3. **appcast 单条目**：每次发布全新生成，仅含最新版本；不维护历史条目，不回下载旧 zip。Sparkle 客户端拉最新条目即可完成任意旧版升级。
 4. **更新完整性走 EdDSA，与 codesign 独立**：自签证书不公证不影响更新可信性；首次下载仍需右键打开，属不公证路线既定代价。
 5. **更新重启不恢复系统 Dock**：「安装并重启」的退出不触发 Dock 恢复——Sparkle 终止宿主前回调 `updaterWillRelaunchApplication`，`applicationWillTerminate` 据此跳过 `restore()`，接管偏好、快照与开关跨重启原样保留，新实例按当前接管配置校验状态（如果有旧版快照，先迁移）；「退出时静默安装」不重启应用，Dock 照常恢复。

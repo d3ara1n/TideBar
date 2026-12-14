@@ -1,171 +1,130 @@
 // 通用动作与状态
 "action.cancel" = "取消";
 "action.remove" = "移除";
-"action.checkNow" = "立即检查";
 "action.openSystemSettings" = "打开系统设置";
-"state.available" = "可用";
-"state.pending" = "等待授权";
 "state.granted" = "已授权";
 "state.notGranted" = "未授权";
 
-// 窗口与侧栏
+// 窗口、标题栏与标签页
 "window.title" = "汐 TideBar";
 "window.title.development" = "开发预览";
-"sidebar.section.app" = "汐 TideBar";
-"sidebar.section.system" = "系统";
-"page.general" = "通用";
-"page.pinned" = "固定项目";
-"page.widgets" = "小工具";
-"page.windows" = "窗口管理";
-"page.appearance" = "外观与交互";
-"page.shortcuts" = "快捷键";
-"page.dock" = "Dock 与恢复";
-"page.about" = "关于";
-"page.developer" = "开发者";
+"tab.general" = "通用";
+"tab.appearance" = "外观";
+"tab.items" = "条目";
+"tab.shortcuts" = "快捷键";
+"toolbar.takeover.accessibility" = "启用汐";
+"toolbar.state.active" = "已启用";
+"toolbar.state.off" = "未启用";
+"toolbar.state.drifted" = "设置变更";
+"toolbar.state.attention" = "需处理";
+"toolbar.tooltip.active" = "汐正在接替系统 Dock 的可见入口。关闭开关将恢复 macOS 原生 Dock。";
+"toolbar.tooltip.off" = "开启后将隐藏系统 Dock 的可见入口，并在屏幕底部启用汐。";
+"toolbar.tooltip.drifted" = "系统 Dock 设置已发生变化。可在下方横幅重新应用接管设置，或关闭开关恢复系统 Dock。";
+"toolbar.tooltip.attention" = "系统 Dock 需要处理，请查看下方提示。";
+"toolbar.devPreview" = "开发预览";
+"toolbar.devPreview.help" = "开发预览模式不会修改系统 Dock，在此修改的设置会在退出后丢弃。";
 
-// 通用（登录项与软件更新仅正式运行展示）
-"general.header.title" = "通用";
-"general.header.description" = "启动、更新与应用语言。";
-"general.section.login" = "启动";
-"general.loginItem" = "登录时启动 TideBar";
-"general.loginItemFooter" = "也可在系统设置 › 通用 › 登录项中管理。";
-"general.loginItemRequiresApproval" = "待批准——请在系统设置 › 通用 › 登录项中允许 TideBar。";
-"general.openLoginItemsSettings" = "打开系统设置";
-"general.section.update" = "软件更新";
-"general.automaticChecks" = "自动检查更新";
-"general.checkForUpdates" = "检查更新…";
-"general.section.language" = "语言";
-"general.language" = "应用语言";
-"general.language.footer" = "切换立即应用到汐的所有界面。";
-
-// 操作横幅（OperationKind）
-"op.working.enabling" = "正在启用汐…";
-"op.working.restoring" = "正在恢复 macOS Dock…";
-"op.working.repairing" = "正在重新应用接管设置…";
-"op.working.checking" = "正在检查系统 Dock…";
-"op.success.takeoverActive" = "汐已启用，系统 Dock 设置正常。";
-"op.success.restored" = "已关闭汐，macOS Dock 已恢复。";
-"op.success.checkHealthy" = "系统 Dock 设置正常。";
-"op.success.checkNotEnabled" = "汐尚未启用。";
-"op.failure.drifted" = "系统 Dock 设置仍不一致，请重新检查。";
-"op.failure.manualRecovery" = "缺少接管前保存的 Dock 配置，无法自动恢复。";
-
-// Dock 接管与恢复
-"dock.header.description" = "查看系统 Dock 的接管配置，并在需要时检查、修复或恢复。";
-"dock.state.notEnabled.title" = "汐尚未启用";
-"dock.state.notEnabled.message" = "启用后，汐会隐藏系统 Dock 的可见入口，并在屏幕底部提供应用与窗口访问。";
-"dock.state.takeover.title" = "汐正在运行";
-"dock.state.takeover.message" = "系统 Dock 的可见入口已由汐接替。汐线会在屏幕底部收起，靠近时展开。";
-"dock.state.drifted.title" = "系统 Dock 设置已发生变化";
-"dock.state.drifted.message" = "汐发现当前 Dock 设置与接管配置不一致。你可以重新应用汐的设置，或关闭汐并恢复原始配置。";
-"dock.state.manualRecovery.title" = "无法自动恢复 macOS Dock";
-"dock.state.manualRecovery.message" = "汐找不到启用前保存的 Dock 设置，因此无法安全执行自动恢复。请查看恢复说明，或联系支持以获取手动恢复步骤。";
-"dock.state.failed.title" = "需要处理系统 Dock";
-"dock.reapply" = "重新应用接管设置";
-"dock.section.maintenance" = "维护与恢复";
-"dock.maintenance.footer" = "重新应用会覆盖汐所需的 Dock 设置并重新启动 Dock。恢复会使用启用前保存的设置。";
-"dock.section.recent" = "最近操作";
+// Dock 接管确认与异常告警横幅
+"dock.banner.drifted.title" = "系统 Dock 设置已发生变化";
+"dock.banner.drifted.message" = "当前系统 Dock 设置与汐的接管配置不一致。";
+"dock.banner.reapply" = "重新应用";
+"dock.banner.manualRecovery.title" = "无法自动恢复 macOS Dock";
+"dock.banner.manualRecovery.message" = "缺少启用前保存的 Dock 快照，无法安全执行自动恢复。";
+"dock.banner.failed.title" = "需要处理系统 Dock";
+"dock.banner.retry" = "重试";
 "takeover.confirmTitle" = "启用汐？";
 "takeover.confirmEnable" = "启用汐";
 "takeover.confirmMessage" = "汐只保存并调整接管所需的设置，然后重新启动系统 Dock。已打开的应用不会关闭，Dock 的大小和放大效果也不会改变。";
 "restore.confirmTitle" = "关闭汐并恢复 macOS Dock？";
 "restore.confirmAction" = "关闭并恢复";
 "restore.confirmMessage" = "汐会恢复启用前保存的 Dock 设置，并停止屏幕底部的汐线。";
-"restore.action" = "关闭汐并恢复 macOS Dock";
 
-// 固定项目
-"pinned.header.description" = "让应用、文件和目录随手可达。固定项目只是引用，原始资源仍留在原处。";
-"pinned.empty" = "还没有固定项目。";
-"pinned.add" = "添加应用…";
-"pinned.addResources" = "添加文件或目录…";
-"pinned.reset" = "恢复默认";
-"pinned.section.header" = "固定到汐";
-"pinned.section.footer" = "在汐上拖动条目调整顺序。右键或悬浮按钮移除项目；取消固定不会删除原始资源，也不会退出应用。";
-"pinned.resetConfirmTitle" = "将所有固定项目替换为默认应用？";
-"pinned.notInstalled" = "资源不可用";
-"pinned.searchPlaceholder" = "搜索应用";
-"pinned.scanning" = "正在扫描已安装应用…";
-"pinned.selectedCount" = "已选 %ld 项";
-"pinned.addShort" = "添加";
-"pinned.pinnedBadge" = "已固定";
-"widgets.header.description" = "添加和移除汐的小工具。每个小工具的数据都保存在自己的汐条目中。";
-"widgets.empty" = "还没有小工具。";
-"widgets.add" = "添加小工具…";
-"widgets.section.header" = "汐上的小工具";
-"widgets.section.footer" = "在汐上拖动小工具调整顺序。小工具内容在各自的潮涌面板中编辑。";
+// 通用
+"general.section.permissions" = "系统权限";
+"general.accessibility.title" = "辅助功能";
+"general.accessibility.description" = "用于列出应用窗口、还原最小化窗口以及识别全屏应用。";
+"general.accessibility.footerGranted" = "已具备完整窗口管理能力。若刚刚完成授权，请重启汐以监听已打开的应用。汐从不请求屏幕录制权限。";
+"general.accessibility.footerNotGranted" = "未授权时仍可正常启动与切换应用，但无法列出窗口或识别全屏空间。汐从不请求屏幕录制权限。";
+"general.section.startupUpdates" = "启动与更新";
+"general.loginItem" = "登录时启动 TideBar";
+"general.loginItemFooter" = "登录项也可在系统设置 › 通用 › 登录项中管理。";
+"general.loginItemRequiresApproval" = "待批准——请在系统设置 › 通用 › 登录项中允许 TideBar。";
+"general.automaticChecks" = "自动检查更新";
+"general.softwareUpdate" = "软件更新";
+"general.checkForUpdates" = "检查更新…";
+"general.section.language" = "语言";
+"general.language" = "应用语言";
+"general.language.footer" = "切换后立即应用到汐的所有界面。";
+"general.section.about" = "关于";
+"about.name" = "汐 TideBar";
+"about.tagline" = "开源的 macOS 窗口任务栏";
+"about.version" = "版本 %@（Build %@）";
+"about.devVersion" = "开发版本";
+"about.feedbackLink" = "GitHub 反馈";
+"about.footer" = "需要 macOS 14 或更高版本 · © %ld dearain";
+
+// 开发者（仅开发运行）
+"developer.header.title" = "开发预览";
+"developer.section.onboarding" = "首次引导";
+"developer.replayOnboarding" = "重看引导…";
+"developer.environment.mode" = "运行模式";
+"developer.environment.modeValue" = "开发预览（swift run）";
+"developer.environment.note" = "读取正式版汐的持久化设置；此处修改退出进程后即丢弃，且不会修改系统 Dock。";
+
+// 外观
+"appearance.preview.collapsed" = "收起态（汐线）";
+"appearance.preview.expanded" = "展开态（图标栏）";
+"appearance.section.look" = "外观";
+"appearance.theme" = "主题";
+"appearance.iconSize" = "图标大小";
+"appearance.brightness" = "汐线亮度";
+"appearance.look.footer" = "汐线亮度只影响收起态的细线显眼度，不改变光标接近热区。";
+"appearance.section.motion" = "动效";
+"appearance.motion" = "动态效果";
+"appearance.animation" = "展开速度";
+"appearance.motion.footerNormal" = "跟随系统会尊重 macOS 辅助功能 › 显示 › 减弱动态效果设置。";
+"appearance.motion.footerReduced" = "当前已减弱动态效果，展开速度不生效。";
+"appearance.section.fullscreen" = "全屏应用";
+"appearance.fullscreen" = "全屏时行为";
+"appearance.fullscreen.needsAccessibility" = "识别全屏应用需要辅助功能权限。";
+"appearance.fullscreen.footer" = "点击展开需点击汐线才展开，光标靠近不打扰；完全隐藏会在全屏空间移除汐线。";
+
+// 条目（固定项与小工具）
+"items.section.header" = "固定到汐";
+"items.section.footer" = "拖动列表行可调整启动时的默认顺序，在汐上拖动可实时重排。取消固定不会删除原文件，也不会退出应用。";
+"items.empty" = "还没有固定条目。";
+"items.addApps" = "添加应用…";
+"items.addResources" = "添加文件…";
+"items.addWidget" = "添加小工具…";
+"items.reset" = "恢复默认";
+"items.resetConfirmTitle" = "将固定项目恢复为默认应用？";
+"items.resetConfirmMessage" = "会替换为默认固定应用列表，已添加的小工具会保留。";
+"items.unavailable" = "资源不可用";
+"items.kind.directory" = "文件夹";
+"items.kind.file" = "文件";
+"items.kind.widget" = "小工具 · %@";
+"items.searchPlaceholder" = "搜索应用";
+"items.scanning" = "正在扫描已安装应用…";
+"items.selectedCount" = "已选 %ld 项";
+"items.addShort" = "添加";
+"items.pinnedBadge" = "已固定";
 "widgets.applicationLauncher" = "应用收藏夹";
 "widgets.applicationLauncher.description" = "把常用应用收进潮涌里，一点即用。";
+"widgets.taskTray" = "任务托盘";
+"widgets.taskTray.description" = "拖入文件，转换图片或移除隔离标记。";
 "widgets.picker.title" = "添加小工具";
 "widgets.picker.footer" = "小工具的内容和名称在各自的潮涌面板中编辑。";
 "widgets.removeConfirmTitle" = "移除这个小工具？";
 "widgets.removeConfirmAction" = "移除小工具";
 "widgets.removeConfirmMessage" = "移除 %@ 并清除它保存的内容？";
 
-// 窗口管理（含权限）
-"windows.header.description" = "汐的核心能力：让最小化窗口和多个窗口都能被直接找到。";
-"windows.section.capabilities" = "能力";
-"windows.cap.windowList.title" = "窗口列表";
-"windows.cap.windowList.description" = "按应用展开该应用的全部窗口。";
-"windows.cap.minimizeRestore.title" = "最小化窗口还原";
-"windows.cap.minimizeRestore.description" = "点击窗口后自动还原并置前。";
-"windows.section.requirements" = "运行条件";
-"windows.accessibilityLabel" = "辅助功能权限";
-"windows.footer.granted" = "窗口管理已具备运行条件。若刚刚完成授权，请重新启动汐以开始观察已有应用。";
-"windows.footer.notGranted" = "辅助功能权限用于读取窗口列表、识别最小化与全屏状态，并按你的选择将窗口带回前台或关闭。";
-"windows.section.privacy" = "隐私";
-"windows.privacy.note" = "汐不会请求屏幕录制权限。";
-
-// 外观与交互
-"appearance.header.description" = "调整主题、汐线、展开动画和图标栏的表现。";
-"appearance.section.theme" = "外观";
-"appearance.theme" = "主题";
-"appearance.theme.footer" = "所选主题会应用到设置窗口、汐线、潮涌和应用菜单。";
-"appearance.iconSize" = "应用图标大小";
-"appearance.brightness" = "汐线亮度";
-"appearance.section.tideline" = "汐线与图标栏";
-"appearance.tideline.footer" = "图标大小会同时调整图标槽位；汐线亮度只影响收起态视觉，不改变接近热区。";
-"appearance.animation" = "展开动画";
-"appearance.reducedMotion" = "减少动态效果";
-"appearance.section.animation" = "动画";
-"appearance.animation.footer" = "减少动态效果会覆盖系统设置；始终关闭会保留弹簧与位移动效。";
-"appearance.fullscreen" = "全屏应用中的显示行为";
-"appearance.section.fullscreen" = "全屏空间";
-"appearance.fullscreen.footer" = "全屏检测需要辅助功能权限。点击展开需点击汐线，光标靠近不会展开；完全隐藏会移除汐线。无法确认全屏状态时，仍可正常展开和操作。";
-
 // 快捷键
-"shortcuts.header.description" = "设置全局快捷键与临时切换的提交等待时间。";
-"shortcuts.toggle" = "展开/收起汐";
-"shortcuts.cycle" = "临时切换应用";
 "shortcuts.section.global" = "全局快捷键";
-"shortcuts.global.footer" = "点击快捷键字段后输入新的组合键。录制期间汐的热键会自动暂停；按 Esc 取消，按 Delete 清除。";
-"shortcuts.commitDelay" = "提交延迟";
+"shortcuts.toggle" = "展开 / 收起汐";
+"shortcuts.cycle" = "切换应用";
+"shortcuts.global.footer" = "点击输入框后按下组合键即可修改；按 Esc 取消，按 Delete 清除。";
+"shortcuts.section.switcher" = "应用切换";
+"shortcuts.commitDelay" = "自动确认等待";
 "shortcuts.delayValue" = "%.1f 秒";
-"shortcuts.section.switcher" = "临时切换";
-"shortcuts.switcher.footer" = "停止操作达到该时间后，汐会提交当前选择并结束临时切换会话。";
-"shortcuts.resetDefaults" = "恢复默认快捷键与延迟";
-
-// 关于
-"about.header.title" = "关于汐";
-"about.header.description" = "启动应用、切换窗口，以及打开固定的文件和文件夹。";
-"about.name" = "汐 TideBar";
-"about.tagline" = "开源的 macOS 窗口任务栏";
-"about.version" = "版本 %@（Build %@）";
-"about.devVersion" = "开发版本";
-"about.systemRequirements" = "系统要求";
-"about.requirementsValue" = "macOS 14 或更高版本";
-"about.copyright" = "版权";
-"about.feedback" = "反馈";
-
-// 开发者（仅开发运行）
-"developer.header.title" = "开发者";
-"developer.header.description" = "开发运行专用的工具与环境说明。";
-"developer.section.onboarding" = "引导";
-"developer.replayOnboarding" = "重看引导…";
-"developer.replayOnboarding.footer" = "从头重放首次启动的引导流程。";
-"developer.section.environment" = "环境";
-"developer.environment.mode" = "运行模式";
-"developer.environment.modeValue" = "开发预览（swift run）";
-"developer.environment.note" = "读取正式版汐的持久化设置；此处修改退出进程后即丢弃。";
-
-"widgets.taskTray" = "任务托盘";
-"widgets.taskTray.description" = "拖入文件，转换图片或移除隔离标记。";
+"shortcuts.switcher.footer" = "连按「切换应用」快捷键可在应用间循环选择，停止按键达到该时间后自动切到选中应用；按 Return 立即切换，按 Esc 取消。";
+"shortcuts.resetDefaults" = "恢复默认快捷键与等待时间";
