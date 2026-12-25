@@ -63,19 +63,20 @@ enum FullscreenResolver {
 
     private static func match(_ window: VisibleFullscreenWindow,
                               against candidates: [AXFullscreenWindow]) -> FullscreenState {
-        // 无需窗口标题或私有窗口 ID API；坐标只用于匹配同一窗口，容忍坐标取整。
-        let matches = candidates.filter { candidate in
-            guard let frame = candidate.frame else { return false }
-            return abs(frame.minX - window.frame.minX) <= 1
-                && abs(frame.minY - window.frame.minY) <= 1
-                && abs(frame.width - window.frame.width) <= 1
-                && abs(frame.height - window.frame.height) <= 1
-        }
+        let matches = candidates.filter { $0.frame?.matchesWindowFrame(window.frame) == true }
         guard !matches.isEmpty else { return .unknown }
         if matches.allSatisfy({ $0.isFullscreen == true }) { return .fullscreen }
         if matches.allSatisfy({ $0.isFullscreen == false }) { return .windowed }
         // 同进程不同 Space 的同尺寸窗口无法唯一匹配时，保留未知。
         return .unknown
+    }
+}
+
+extension CGRect {
+    /// AX 和 CG 使用相同的全局坐标系，允许取整差异；同一进程可能有多个匹配窗口。
+    func matchesWindowFrame(_ other: CGRect) -> Bool {
+        abs(minX - other.minX) <= 1 && abs(minY - other.minY) <= 1
+            && abs(width - other.width) <= 1 && abs(height - other.height) <= 1
     }
 }
 
