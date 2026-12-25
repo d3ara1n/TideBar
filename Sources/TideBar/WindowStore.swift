@@ -118,12 +118,27 @@ enum AXReader {
 
     /// 元素型属性（如 kAXFocusedWindow）；无值或非元素型返回 nil
     static func readElement(_ appElement: AXUIElement, _ attribute: String) -> AXUIElement? {
+        guard case let .value(element) = readElementState(appElement, attribute) else { return nil }
+        return element
+    }
+
+    private static func readElementState(_ element: AXUIElement, _ attribute: String) -> AttributeState<AXUIElement> {
         var value: AnyObject?
-        guard AXUIElementCopyAttributeValue(appElement, attribute as CFString, &value) == .success,
-              let value,
-              CFGetTypeID(value) == AXUIElementGetTypeID()
-        else { return nil }
-        return (value as! AXUIElement)
+        let error = AXUIElementCopyAttributeValue(element, attribute as CFString, &value)
+        if error == .attributeUnsupported || error == .noValue { return .unavailable }
+        guard error == .success, let value, CFGetTypeID(value) == AXUIElementGetTypeID() else { return .failed }
+        return .value(value as! AXUIElement)
+    }
+
+    /// 只有明确缺失或禁用才算不可用；IPC 失败不能作为排除窗口的依据。
+    static func buttonMissingOrDisabled(_ window: AXUIElement, _ attribute: String) -> Bool {
+        switch readElementState(window, attribute) {
+        case .unavailable: return true
+        case .failed: return false
+        case let .value(button):
+            setWindowElementTimeout(button)
+            return readBool(button, kAXEnabledAttribute as String) == false
+        }
     }
 
     /// kAXWindows 列表（一次重试：app 冷启动/忙碌时偶发 cannotComplete）
@@ -146,6 +161,28 @@ enum AXReader {
         }
         AXUIElementPerformAction(window.element, kAXRaiseAction as CFString)
         _ = app.activate()
+    }
+}
+
+/// 浮动面板也可能报告 AXStandardWindow。按进程和全局坐标关联 CG 层级，
+/// 包含其他 Space 的窗口，避免同位置的普通窗口被误认成当前桌面的浮窗。
+private struct WindowLayers {
+    private let windows: [(frame: CGRect, layer: Int)]
+
+    init(pid: pid_t) {
+        let list = CGWindowListCopyWindowInfo(.excludeDesktopElements, kCGNullWindowID) as? [[String: Any]]
+        windows = (list ?? []).compactMap { window in
+            guard (window[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == pid,
+                  let bounds = window[kCGWindowBounds as String] as? NSDictionary,
+                  let frame = CGRect(dictionaryRepresentation: bounds),
+                  let layer = window[kCGWindowLayer as String] as? Int else { return nil }
+            return (frame, layer)
+        }
+    }
+
+    func isFloating(_ frame: CGRect) -> Bool {
+        let matches = windows.filter { frame.matchesWindowFrame($0.frame) }
+        return matches.count == 1 && matches[0].layer == NSWindow.Level.floating.rawValue
     }
 }
 
@@ -192,7 +229,7 @@ private struct AXEnumerationOutcome: @unchecked Sendable {
 // MARK: - 窗口数据层
 
 /// 按 pid 观测各 app 的窗口集合：kAXWindows 惰性枚举 + AXObserver 订阅变更，
-/// 收录规则 = subrole 标准或 minimized（最小化窗口 subrole 不可靠，实测）。
+/// 收录排除辅助浮窗后的标准窗口，以及所有最小化窗口（最小化时 subrole 不可靠）。
 /// 无法完整确认窗口集合与最小化态的 app 标记 degraded（交互退化为纯图标 + 激活）。
 /// AX IPC 全部在后台串行队列执行（忙碌目标 app 烧满超时不再冻结主线程），
 /// 调度与结果应用在主线程，以代数丢弃过期结果。
@@ -408,6 +445,8 @@ final class WindowStore {
         }
 
         var snapshots: [WindowSnapshot] = []
+        // 每轮仅在出现缺少窗口管理按钮的候选时读取一次 CG 列表。
+        lazy var layers = WindowLayers(pid: request.pid)
         var complete = true
         // 聚焦窗口仅前台 app 读取；与快照比对靠 elementIdentifier（CFHash 跨查询稳定）
         let focusedWindowIdentifier: Int? = request.isFrontmost
@@ -441,11 +480,14 @@ final class WindowStore {
                 break elementLoop
             }
 
-            // 收录规则：标准窗口，或已最小化（最小化时 subrole 不可靠，min 兜底；
-            // 对话框/桌面元素两者皆不满足，天然排除）
             guard subrole == (kAXStandardWindowSubrole as String) || minimized else { continue }
-            let elementIdentifier = Int(bitPattern: CFHash(element))
             let frame = AXReader.readFrame(element)
+            // 普通窗口也能置顶；仅排除既不能最小化也不能缩放的辅助浮窗。
+            if !minimized, let frame, !frame.isEmpty,
+               AXReader.buttonMissingOrDisabled(element, kAXMinimizeButtonAttribute as String),
+               AXReader.buttonMissingOrDisabled(element, kAXZoomButtonAttribute as String),
+               layers.isFloating(frame) { continue }
+            let elementIdentifier = Int(bitPattern: CFHash(element))
             snapshots.append(WindowSnapshot(
                 ownerPID: request.pid,
                 elementIdentifier: elementIdentifier,
